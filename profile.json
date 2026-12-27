@@ -14,7 +14,7 @@
         "full_time_label": "Open to full-time Data Engineering opportunities",
         "freelance_label": "Available for selected data engineering projects"
     },
-    "summary": "AWS Data Engineer with 4.5+ years of experience building cloud-based data platforms, ETL pipelines, and analytics solutions. Experienced in Python, SQL, PySpark, AWS Glue, Lambda, S3, SQS, Terraform, and CI/CD. Focused on building reliable, secure, and maintainable data systems.",
+    "summary": "AWS Data Engineer with 5+ years of experience building cloud-based data platforms, ETL pipelines, and analytics solutions. Experienced in Python, SQL, PySpark, AWS Glue, Lambda, S3, SQS, Terraform, and CI/CD. Focused on building reliable, secure, and maintainable data systems.",
     "skills": {
       "programming": ["Python", "SQL", "Scala"],
       "data_processing": ["Apache Spark", "PySpark", "ETL", "ELT"],
