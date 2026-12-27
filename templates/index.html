@@ -1,243 +1,150 @@
 {% extends "base.html" %}
 
 {% block title %}Shradha Dubey | AWS Data Engineer{% endblock %}
-
-{% block description %}
-AWS Data Engineer specializing in Python, SQL, AWS Glue, PySpark, cloud data platforms, ETL pipelines, and analytics.
-{% endblock %}
+{% block description %}AWS Data Engineer with 5 years of experience in Python, SQL, PySpark, AWS Glue, cloud data platforms, ETL pipelines, and analytics.{% endblock %}
 
 {% block content %}
-
 <section class="hero">
     <div class="container hero-container">
-
-        <div class="hero-content">
+        <div class="hero-content reveal">
             <p class="eyebrow">AWS DATA ENGINEER · DATA PLATFORM SPECIALIST</p>
-
-            <h1>
-                Building reliable
-                <span>data platforms</span>
-                that turn data into value.
-            </h1>
-
-            <p class="hero-description">
-                {{ profile.summary }}
-            </p>
-
+            <h1>Building reliable <span>data platforms</span> that turn data into value.</h1>
+            <p class="hero-description">{{ profile.summary }}</p>
             <div class="availability">
                 <span>{{ profile.availability.full_time_label }}</span>
                 <span>{{ profile.availability.freelance_label }}</span>
             </div>
-
             <div class="hero-actions">
-                <a href="{{ url_for('projects') }}" class="btn-primary-custom">
-                    Explore Projects
-                </a>
-
+                <a href="{{ url_for('projects') }}" class="btn-primary-custom">Explore Projects</a>
                 <a href="{{ url_for('static', filename=profile.resume_file) }}"
-                   class="btn-secondary-custom"
-                   download="Shradha_Dubey_Resume.pdf">
+                   class="btn-secondary-custom" download="Shradha_Dubey_Resume.pdf">
                     Download Resume
                 </a>
             </div>
         </div>
-
     </div>
 </section>
 
-
 <section class="section">
     <div class="container">
-
-        <div class="section-heading">
+        <div class="section-heading reveal">
             <p class="eyebrow">CAPABILITIES</p>
             <h2>What I work on</h2>
-            <p>
-                Engineering data systems that support reliable ingestion,
-                transformation, management, and analytics.
-            </p>
+            <p>Engineering data systems that support reliable ingestion, transformation, management, and analytics.</p>
         </div>
-
         <div class="services-grid">
-
-            <article class="content-card">
+            <article class="content-card reveal">
                 <h3>Data Engineering</h3>
-                <p>
-                    Building batch and event-driven pipelines to ingest,
-                    validate, transform, and deliver data.
-                </p>
+                <p>Building batch and event-driven pipelines to ingest, validate, transform, and deliver data.</p>
                 <span>Python · SQL · PySpark · ETL</span>
             </article>
-
-            <article class="content-card">
+            <article class="content-card reveal">
                 <h3>AWS Data Platforms</h3>
-                <p>
-                    Developing cloud data lakes and processing workflows
-                    using AWS managed services.
-                </p>
+                <p>Developing cloud data lakes and processing workflows using AWS managed services.</p>
                 <span>S3 · Glue · Lambda · Athena · Redshift</span>
             </article>
-
-            <article class="content-card">
+            <article class="content-card reveal">
                 <h3>Data Quality & Management</h3>
-                <p>
-                    Improving data reliability through validation,
-                    standardization, deduplication, and metadata practices.
-                </p>
+                <p>Improving data reliability through validation, standardization, deduplication, and metadata practices.</p>
                 <span>Schema Validation · Data Quality · Governance</span>
             </article>
-
-            <article class="content-card">
+            <article class="content-card reveal">
                 <h3>Analytics Engineering</h3>
-                <p>
-                    Preparing structured, analytics-ready datasets
-                    for reporting and business intelligence.
-                </p>
+                <p>Preparing structured, analytics-ready datasets for reporting and business intelligence.</p>
                 <span>SQL · Data Modeling · Power BI</span>
             </article>
-
         </div>
     </div>
 </section>
-
 
 <section class="section section-muted">
     <div class="container">
-
-        <div class="section-heading">
+        <div class="section-heading reveal">
             <p class="eyebrow">SELECTED WORK</p>
             <h2>Projects and engineering work</h2>
-            <p>
-                Explore professional experience, independent implementations,
-                and prototypes.
-            </p>
+            <p>Explore professional experience, independent implementations, and prototypes.</p>
         </div>
-
         <div class="services-grid">
             {% for project in profile.projects[:3] %}
-            <article class="content-card project-card">
-
+            <article class="content-card project-card reveal">
                 <p class="project-category">{{ project.category }}</p>
-
                 <h3>{{ project.title }}</h3>
-
                 <p>{{ project.short_description }}</p>
-
                 <div class="tech-tags">
-                    {% for technology in project.technologies[:5] %}
-                    <span>{{ technology }}</span>
-                    {% endfor %}
+                    {% for technology in project.technologies[:5] %}<span>{{ technology }}</span>{% endfor %}
                 </div>
-
-                <a href="{{ url_for('project_detail', project_slug=project.slug) }}"
-                   class="text-link">
-                    View Case Study →
-                </a>
-
+                <a href="{{ url_for('project_detail', project_slug=project.slug) }}" class="text-link">View Case Study →</a>
             </article>
             {% endfor %}
         </div>
-
-        <div class="center-action">
-            <a href="{{ url_for('projects') }}" class="btn-secondary-custom">
-                View All Projects
-            </a>
-        </div>
-
+        <div class="center-action"><a href="{{ url_for('projects') }}" class="btn-secondary-custom">View All Projects</a></div>
     </div>
 </section>
-
 
 <section class="section">
     <div class="container">
-
-        <div class="section-heading">
+        <div class="section-heading reveal">
             <p class="eyebrow">TECHNICAL SKILLS</p>
             <h2>Technologies and tools</h2>
+            <p>Select a category to expand or collapse its skills.</p>
         </div>
-
         <div class="skills-container">
             {% for category, skills in profile.skills.items() %}
-            <div class="skill-group">
-                <h3>{{ category.replace('_', ' ')|title }}</h3>
-
-                <div class="tech-tags">
-                    {% for skill in skills %}
-                    <span>{{ skill }}</span>
-                    {% endfor %}
+            <article class="skill-group reveal">
+                <button class="skill-toggle" type="button" data-skill-toggle
+                        aria-expanded="true" aria-controls="skill-{{ loop.index }}">
+                    {{ category.replace('_', ' ')|title }}
+                </button>
+                <div class="skill-content" id="skill-{{ loop.index }}">
+                    <div class="tech-tags">
+                        {% for skill in skills %}<span>{{ skill }}</span>{% endfor %}
+                    </div>
                 </div>
-            </div>
+            </article>
             {% endfor %}
         </div>
-
     </div>
 </section>
 
-
 <section class="section section-muted">
     <div class="container">
-
-        <div class="section-heading">
+        <div class="section-heading reveal">
             <p class="eyebrow">CAREER</p>
             <h2>Professional experience</h2>
         </div>
-
         <div class="experience-preview">
             {% for job in profile.experience %}
-            <article class="experience-item">
-                <div>
-                    <h3>{{ job.role }}</h3>
-                    <p>{{ job.company }}</p>
-                </div>
+            <article class="experience-item reveal">
+                <div><h3>{{ job.role }}</h3><p>{{ job.company or job.profession }}</p></div>
                 <span>{{ job.duration }}</span>
             </article>
             {% endfor %}
         </div>
-
-        <div class="center-action">
-            <a href="{{ url_for('experience') }}" class="text-link">
-                View Full Experience →
-            </a>
-        </div>
-
+        <div class="center-action"><a href="{{ url_for('experience') }}" class="text-link">View Full Experience →</a></div>
     </div>
 </section>
-
 
 <section class="section">
     <div class="container">
-
-        <div class="section-heading">
-            <p class="eyebrow">EDUCATION</p>
-            <h2>Academic background</h2>
-        </div>
-
+        <div class="section-heading reveal"><p class="eyebrow">EDUCATION</p><h2>Academic background</h2></div>
         <div class="services-grid">
             {% for education in profile.education %}
-            <article class="content-card">
-                <h3>{{ education.degree }}</h3>
-                <p>{{ education.institution }}</p>
-                <span>GPA: {{ education.gpa }}</span>
+            <article class="content-card reveal">
+                <h3>{{ education.degree }}</h3><p>{{ education.institution }}</p><span>GPA: {{ education.gpa }}</span>
             </article>
             {% endfor %}
         </div>
-
     </div>
 </section>
 
-
-<section class="section contact-banner">
+<section class="section">
     <div class="container">
-        <p class="eyebrow">LET'S CONNECT</p>
-        <h2>Have a data engineering opportunity or project?</h2>
-        <p>
-            I am open to discussing full-time roles and selected
-            data engineering consulting engagements.
-        </p>
-        <a href="{{ url_for('contact') }}" class="btn-primary-custom">
-            Get in Touch
-        </a>
+        <div class="contact-banner reveal">
+            <p class="eyebrow">LET'S CONNECT</p>
+            <h2>Have a data engineering opportunity or project?</h2>
+            <p>I am open to discussing full-time roles and selected data engineering consulting engagements.</p>
+            <a href="{{ url_for('contact') }}" class="btn-primary-custom">Get in Touch</a>
+        </div>
     </div>
 </section>
-
 {% endblock %}
