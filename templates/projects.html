@@ -1,66 +1,52 @@
 {% extends "base.html" %}
-
 {% block title %}Data Engineering Projects | Shradha Dubey{% endblock %}
-
-{% block description %}
-Explore AWS data engineering projects, ETL pipelines, cloud migration,
-data quality, and analytics implementations.
-{% endblock %}
+{% block description %}Explore AWS data engineering projects, ETL pipelines, cloud migration, data quality, and analytics implementations.{% endblock %}
 
 {% block content %}
-
 <section class="page-hero">
     <div class="container">
         <p class="eyebrow">TECHNICAL PORTFOLIO</p>
         <h1>Projects & Case Studies</h1>
-        <p>
-            A closer look at data engineering solutions,
-            architectures, implementation decisions, and technical work.
-        </p>
+        <p>A closer look at data engineering solutions, architectures, implementation decisions, and technical work.</p>
     </div>
 </section>
 
 <section class="section">
     <div class="container">
+        <div class="project-toolbar">
+            <input class="project-search" type="search" placeholder="Search projects, technologies, or topics..."
+                   aria-label="Search projects" data-project-search>
+            <div class="filter-list" role="group" aria-label="Filter projects by category">
+                <button type="button" class="filter-button active" data-project-filter="all" aria-pressed="true">All</button>
+                {% for category in profile.projects | map(attribute='category') | unique %}
+                <button type="button" class="filter-button" data-project-filter="{{ category|lower }}" aria-pressed="false">{{ category }}</button>
+                {% endfor %}
+            </div>
+        </div>
 
         <div class="project-list">
             {% for project in profile.projects %}
-
-            <article class="project-entry">
-
+            <article class="project-entry reveal" data-project-card
+                     data-category="{{ project.category|lower }}"
+                     data-search="{{ (project.title ~ ' ' ~ project.short_description ~ ' ' ~ project.technologies|join(' '))|lower }}">
                 <div class="project-entry-content">
                     <p class="project-category">{{ project.category }}</p>
-
                     <h2>{{ project.title }}</h2>
-
                     <p>{{ project.short_description }}</p>
-
-                    <div class="tech-tags">
-                        {% for technology in project.technologies %}
-                        <span>{{ technology }}</span>
-                        {% endfor %}
-                    </div>
-
-                    <a href="{{ url_for('project_detail', project_slug=project.slug) }}"
-                       class="text-link">
-                        Read Case Study →
-                    </a>
+                    <div class="tech-tags">{% for technology in project.technologies %}<span>{{ technology }}</span>{% endfor %}</div>
+                    <a href="{{ url_for('project_detail', project_slug=project.slug) }}" class="text-link">Read Case Study →</a>
                 </div>
-
                 <div class="project-entry-aside">
                     <p class="eyebrow">PROJECT STATUS</p>
                     <span class="status-label">{{ project.status }}</span>
                     <p>{{ project.type }}</p>
                 </div>
-
             </article>
-
             {% else %}
             <p>Project case studies are being added.</p>
             {% endfor %}
         </div>
-
+        <p class="no-results" data-no-projects>No projects match that search. Try another term or category.</p>
     </div>
 </section>
-
 {% endblock %}
