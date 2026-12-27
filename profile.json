@@ -1,11 +1,51 @@
 {
     "name": "SHRADHA DUBEY",
-    "role": "AWS Data Engineer", 
-    "resume_file": "docs/Shradha_Dubey_Resume.pdf",
+    "role": "AWS Data Engineer",
+    "headline": "AWS Data Engineer | Data Platforms | ETL & Analytics",
+    "experience_summary": "5+ years of data engineering experience",
     "linkedin": "https://www.linkedin.com/in/shradhadubey/",
-    "location": "Indore, India(UTC +5:30) (Open to Relocate Worldwide)",
+    "github": "https://github.com/shradhadubey",
+    "resume_file": "docs/Shradha_Dubey_Resume.pdf",
+    "location": "India(UTC +5:30) (Open to Relocate Worldwide)",
     "email": "shradha.dubeyy@gmail.com",
-    "summary": "Big Data Engineer with over 6 years of experience designing and optimizing scalable data solutions, including AWS cloud architecture and big data engineering. Expertise in AWS, Pyspark, SQL, and Python.",
+    "availability": {
+        "full_time": true,
+        "freelance": true,
+        "full_time_label": "Open to full-time Data Engineering opportunities",
+        "freelance_label": "Available for selected data engineering projects"
+    },
+    "summary": "AWS Data Engineer with 4.5+ years of experience building cloud-based data platforms, ETL pipelines, and analytics solutions. Experienced in Python, SQL, PySpark, AWS Glue, Lambda, S3, SQS, Terraform, and CI/CD. Focused on building reliable, secure, and maintainable data systems.",
+    "skills": {
+      "programming": ["Python", "SQL", "Scala"],
+      "data_processing": ["Apache Spark", "PySpark", "ETL", "ELT"],
+      "aws": [
+        "Amazon S3",
+        "AWS Glue",
+        "AWS Lambda",
+        "Amazon SQS",
+        "Amazon EventBridge",
+        "AWS Step Functions",
+        "Amazon Athena",
+        "Amazon Redshift",
+        "AWS IAM"
+      ],
+      "data_architecture": [
+        "Data Lakes",
+        "Medallion Architecture",
+        "Data Modeling",
+        "Batch Processing",
+        "Event-Driven Processing",
+        "Data Quality"
+      ],
+      "devops": [
+        "Terraform",
+        "GitHub Actions",
+        "CircleCI",
+        "CI/CD"
+      ],
+      "databases": ["PostgreSQL", "MongoDB", "Amazon Redshift"],
+      "analytics": ["Power BI", "Data Visualization", "Reporting"]
+    },
     "certifications": [
     {
         "name": "AWS Solution Architect Associate (SAA-02)",
@@ -20,12 +60,6 @@
         "image": "certificates/data-science.png"
     }
     ],
-    "skills": {
-        "languages": ["Python", "SQL", "Scala"],
-        "tools": ["Apache Spark", "Airflow", "Docker", "AWS", "dbt"],
-        "databases": ["PostgreSQL", "MongoDB", "Redshift"],
-        "cloud": ["Cloud ETL Pipeline", "AWS Lambda", "S3", "Athena", "Glue Catalog", "Glue ETL", "Step Functions", "CloudWatch", "IAM", "SNS"]
-},
     "experience": [
         {
             "role": "AWS Data Engineer",
@@ -92,15 +126,180 @@
     ],
     "projects": [
         {
-            "title": "Cloud ETL Pipeline",
-            "description": "Real-time data ingestion system using Python and AWS.",
-            "impact_metrics": [
-                {"label": "Records / Day", "value": 1200000, "suffix": "+", "display": "1.2M+"},
-                {"label": "Latency (Seconds)", "value": 2, "suffix": "s", "display": "< 2s"},
-                {"label": "System Uptime", "value": 99.9, "suffix": "%", "display": "99.9%"},
-                {"label": "Storage Cost Reduction", "value": 20, "suffix": "%", "display": "20%"}
-            ],
-            "tech": ["Python", "AWS Lambda", "S3", "Athena", "Glue Catalog", "Glue ETL", "Step Functions", "CloudWatch", "IAM", "SNS"]
+          "slug": "conversational-analytics-platform",
+          "title": "Conversational Analytics Data Platform",
+          "category": "AWS Data Engineering",
+          "type": "Professional Experience",
+          "status": "Professional implementation",
+          "short_description": "An event-driven AWS data ingestion and processing workflow for conversational analytics data, with validation, PII masking, data lake storage, and analytical access.",
+          "business_problem": "Conversational analytics datasets received from external vendors needed a controlled ingestion and processing workflow. The platform needed to handle malformed files, duplicate records, retries, and sensitive information while making validated data available for analytics.",
+          "objective": "Build a reliable ingestion and transformation workflow that validates incoming data, protects sensitive information, and produces analytics-ready datasets.",
+          "data_sources": [
+            "Third-party vendor SFTP deliveries",
+            "Banker and conversational transcription datasets",
+            "Reference datasets used during transformation"
+          ],
+          "architecture_description": "Vendor SFTP delivery flows into Amazon S3 staging. EventBridge and SQS coordinate ingestion events. Lambda performs file and schema validation, duplicate checks, and PII masking before approved data is written to the raw data lake. Failed files are routed through retry and dead-letter or quarantine handling. AWS Glue PySpark processes the data into partitioned Parquet datasets. Glue Data Catalog supports discovery, with Athena and Redshift providing analytical access.",
+          "architecture_image": "",
+          "contributions": [
+            "Worked on the vendor file ingestion workflow and S3 staging process.",
+            "Implemented or supported Lambda-based validation and ingestion controls.",
+            "Worked with retry handling, SQS, and dead-letter queue patterns.",
+            "Developed PySpark transformations using AWS Glue.",
+            "Prepared partitioned Parquet datasets for downstream analytics.",
+            "Supported data cataloging and analytical access through Athena and Redshift."
+          ],
+          "engineering_decisions": [
+            "Used SQS to decouple event receipt from processing.",
+            "Used retry and dead-letter handling to isolate repeated failures.",
+            "Applied validation before admitting files into the raw data lake.",
+            "Masked PII before approved data was written to the raw layer.",
+            "Used partitioning and Parquet to support efficient analytical queries."
+          ],
+          "quality_security": [
+            "Schema and required-field validation.",
+            "Duplicate detection and malformed-file handling.",
+            "PII masking before raw-layer storage.",
+            "Controlled access through AWS permissions.",
+            "Cataloging and structured data organization."
+          ],
+          "outcome": "Established a structured ingestion and processing workflow for conversational analytics data. Detailed performance metrics are not published because no verified baseline has been supplied.",
+          "technologies": [
+            "Amazon S3",
+            "AWS Lambda",
+            "Amazon EventBridge",
+            "Amazon SQS",
+            "AWS Glue",
+            "PySpark",
+            "Amazon Athena",
+            "Amazon Redshift"
+          ]
+        },
+        {
+          "slug": "aws-ecommerce-data-platform",
+          "title": "AWS E-commerce Data Platform",
+          "category": "Cloud Data Engineering",
+          "type": "Independent / Contract Work",
+          "status": "Implementation status to confirm",
+          "short_description": "An AWS-based data platform using SQS, S3, Glue, and orchestration workflows to ingest, validate, and transform e-commerce data.",
+          "business_problem": "E-commerce data from operational sources needs to be ingested and transformed consistently before it can support reporting and analytics.",
+          "objective": "Develop an AWS-based data pipeline with reliable ingestion, validation, layered storage, and automated processing.",
+          "data_sources": [
+            "E-commerce operational datasets",
+            "Structured event and transaction records"
+          ],
+          "architecture_description": "Data is received through an ingestion workflow using SQS and stored in Amazon S3. Validation controls identify malformed or invalid records. Data is organized into Bronze, Silver, and Gold layers, with AWS Glue handling transformations and orchestration supported by Step Functions.",
+          "architecture_image": "",
+          "contributions": [
+            "Designed or implemented the SQS and S3 ingestion workflow.",
+            "Worked on schema validation and dead-letter handling.",
+            "Organized datasets using a Medallion Architecture.",
+            "Developed data transformation workflows using AWS Glue.",
+            "Worked with Terraform and GitHub Actions for infrastructure and deployment automation."
+          ],
+          "engineering_decisions": [
+            "Separated ingestion from downstream processing.",
+            "Used validation and failure handling to protect downstream datasets.",
+            "Organized data into Bronze, Silver, and Gold layers.",
+            "Used infrastructure as code for repeatable deployment."
+          ],
+          "quality_security": [
+            "Schema validation.",
+            "Invalid-record handling.",
+            "Dead-letter queue pattern.",
+            "Repeatable infrastructure deployment."
+          ],
+          "outcome": "Demonstrates AWS ingestion, transformation, and automation capabilities. Quantified cost or deployment improvements should be added only after their baselines and measurements are verified.",
+          "technologies": [
+            "Amazon S3",
+            "Amazon SQS",
+            "AWS Glue",
+            "AWS Step Functions",
+            "Terraform",
+            "GitHub Actions"
+          ]
+        },
+        {
+          "slug": "on-premise-to-aws-migration",
+          "title": "On-Premise to AWS Migration POC",
+          "category": "Cloud Migration & DevOps",
+          "type": "Professional Experience",
+          "status": "Proof of Concept",
+          "short_description": "A proof of concept to migrate an on-premise conversational analytics platform toward AWS using infrastructure automation and CI/CD.",
+          "business_problem": "An existing on-premise analytics platform needed an evaluated path toward cloud infrastructure and repeatable environment deployment.",
+          "objective": "Build and validate an AWS migration proof of concept and automate infrastructure deployment across environments.",
+          "data_sources": [
+            "Existing on-premise conversational analytics platform",
+            "Development and test environment configurations"
+          ],
+          "architecture_description": "The work focused on the transition from an existing on-premise environment to an AWS-based target environment. Terraform was used for infrastructure automation and CircleCI supported deployment workflows across development, non-production, and production environments.",
+          "architecture_image": "",
+          "contributions": [
+            "Contributed to the AWS migration proof of concept.",
+            "Developed or maintained Terraform infrastructure scripts.",
+            "Worked on CircleCI deployment automation.",
+            "Supported environment deployment and release workflows."
+          ],
+          "engineering_decisions": [
+            "Used infrastructure as code to make environment setup repeatable.",
+            "Used CI/CD to standardize deployment workflows.",
+            "Separated development, non-production, and production environments."
+          ],
+          "quality_security": [
+            "Environment-specific deployment controls.",
+            "Infrastructure versioning through code.",
+            "Non-production environments did not use production data, as applicable to the original project."
+          ],
+          "outcome": "Contributed to a proof of concept for cloud migration and deployment automation. This work should be presented as a POC, not as a completed enterprise-wide production migration.",
+          "technologies": [
+            "AWS",
+            "Terraform",
+            "CircleCI",
+            "CI/CD"
+          ]
+        },
+        {
+          "slug": "lead-recovery-analytics",
+          "title": "Lead Recovery Analytics Prototype",
+          "category": "Data Product & Analytics",
+          "type": "Independent Prototype",
+          "status": "In Progress",
+          "short_description": "A prototype data solution to organize incoming leads, prioritize follow-up, and analyze trainer capacity using structured data pipelines.",
+          "business_problem": "Lead information spread across multiple communication channels makes it difficult to prioritize follow-ups, track conversion, and understand available trainer capacity.",
+          "objective": "Create a structured analytics workflow to standardize lead data, identify duplicates, support explainable lead prioritization, and provide operational visibility.",
+          "data_sources": [
+            "Synthetic lead records",
+            "Synthetic trainer and capacity records",
+            "Prototype conversion and follow-up data"
+          ],
+          "architecture_description": "The prototype is planned around ingestion, data standardization, duplicate detection, and Bronze, Silver, and Gold data layers. An explainable scoring process will support lead prioritization and capacity reporting.",
+          "architecture_image": "",
+          "contributions": [
+            "Designed the initial data model and pipeline structure.",
+            "Planned Bronze, Silver, and Gold data layers.",
+            "Developed the initial approach to lead standardization and deduplication.",
+            "Designed an explainable lead prioritization concept.",
+            "Worked with synthetic data for prototype development."
+          ],
+          "engineering_decisions": [
+            "Use synthetic data during initial prototyping.",
+            "Keep lead prioritization explainable rather than relying on an opaque score.",
+            "Separate ingestion, transformation, and analytical data layers."
+          ],
+          "quality_security": [
+            "Standardized data structure.",
+            "Duplicate detection.",
+            "Validation of required lead fields.",
+            "No real customer data included in the public demonstration."
+          ],
+          "outcome": "Prototype in progress. It is not represented as a production deployment or a commercially completed implementation.",
+          "technologies": [
+            "Python",
+            "SQL",
+            "Databricks",
+            "Medallion Architecture",
+            "Data Modeling"
+          ]
         }
-    ]
+]
 }

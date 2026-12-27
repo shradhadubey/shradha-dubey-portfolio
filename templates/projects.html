@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}Data Engineering Projects | Shradha Dubey{% endblock %}
+
+{% block description %}
+Explore AWS data engineering projects, ETL pipelines, cloud migration,
+data quality, and analytics implementations.
+{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+    <div class="container">
+        <p class="eyebrow">TECHNICAL PORTFOLIO</p>
+        <h1>Projects & Case Studies</h1>
+        <p>
+            A closer look at data engineering solutions,
+            architectures, implementation decisions, and technical work.
+        </p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+
+        <div class="project-list">
+            {% for project in profile.projects %}
+
+            <article class="project-entry">
+
+                <div class="project-entry-content">
+                    <p class="project-category">{{ project.category }}</p>
+
+                    <h2>{{ project.title }}</h2>
+
+                    <p>{{ project.short_description }}</p>
+
+                    <div class="tech-tags">
+                        {% for technology in project.technologies %}
+                        <span>{{ technology }}</span>
+                        {% endfor %}
+                    </div>
+
+                    <a href="{{ url_for('project_detail', project_slug=project.slug) }}"
+                       class="text-link">
+                        Read Case Study →
+                    </a>
+                </div>
+
+                <div class="project-entry-aside">
+                    <p class="eyebrow">PROJECT STATUS</p>
+                    <span class="status-label">{{ project.status }}</span>
+                    <p>{{ project.type }}</p>
+                </div>
+
+            </article>
+
+            {% else %}
+            <p>Project case studies are being added.</p>
+            {% endfor %}
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}
