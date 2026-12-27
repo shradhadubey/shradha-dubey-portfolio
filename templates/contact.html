@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block title %}Contact Shradha Dubey | AWS Data Engineer{% endblock %}
+
+{% block description %}
+Contact Shradha Dubey for AWS Data Engineering opportunities
+and selected data engineering consulting projects.
+{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+    <div class="container">
+        <p class="eyebrow">CONTACT</p>
+        <h1>Let's Connect</h1>
+        <p>
+            Open to full-time data engineering opportunities
+            and selected consulting engagements.
+        </p>
+    </div>
+</section>
+
+
+<section class="section">
+    <div class="container">
+
+        <div class="contact-grid">
+
+            <article class="content-card">
+                <p class="eyebrow">FOR RECRUITERS</p>
+                <h2>Career Opportunities</h2>
+
+                <p>
+                    Interested in AWS Data Engineer, Big Data Engineer,
+                    Data Platform Engineer, and related opportunities.
+                </p>
+
+                <a href="{{ url_for('static', filename=profile.resume_file) }}"
+                   class="btn-primary-custom"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Download Resume
+                </a>
+            </article>
+
+
+            <article class="content-card">
+                <p class="eyebrow">FOR BUSINESSES</p>
+                <h2>Data Engineering Projects</h2>
+
+                <p>
+                    Available to discuss ETL development, AWS data platforms,
+                    data quality, data management, and cloud migration.
+                </p>
+
+                <a href="mailto:{{ profile.email }}?subject=Data%20Engineering%20Project"
+                   class="btn-primary-custom">
+                    Discuss a Project
+                </a>
+            </article>
+
+        </div>
+
+
+        <div class="contact-details">
+            <h2>Contact Information</h2>
+
+            <p>
+                Email:
+                <a href="mailto:{{ profile.email }}">{{ profile.email }}</a>
+            </p>
+
+            <p>
+                LinkedIn:
+                <a href="{{ profile.linkedin }}"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    View LinkedIn Profile
+                </a>
+            </p>
+
+            <p>
+                GitHub:
+                <a href="{{ profile.github }}"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    View GitHub Projects
+                </a>
+            </p>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

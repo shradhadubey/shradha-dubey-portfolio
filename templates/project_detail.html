@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block title %}{{ project.title }} | Shradha Dubey{% endblock %}
+
+{% block description %}{{ project.short_description }}{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+    <div class="container">
+
+        <p class="eyebrow">{{ project.category }}</p>
+
+        <h1>{{ project.title }}</h1>
+
+        <p>{{ project.short_description }}</p>
+
+        <div class="tech-tags">
+            {% for technology in project.technologies %}
+            <span>{{ technology }}</span>
+            {% endfor %}
+        </div>
+
+        <p class="project-status">
+            {{ project.type }} · {{ project.status }}
+        </p>
+
+    </div>
+</section>
+
+
+<section class="section">
+    <div class="container">
+
+        <div class="case-study-content">
+
+            <section class="case-study-section">
+                <h2>Business Problem</h2>
+                <p>{{ project.business_problem }}</p>
+            </section>
+
+            <section class="case-study-section">
+                <h2>Project Objective</h2>
+                <p>{{ project.objective }}</p>
+            </section>
+
+            <section class="case-study-section">
+                <h2>Data Sources</h2>
+                <ul>
+                    {% for item in project.data_sources %}
+                    <li>{{ item }}</li>
+                    {% endfor %}
+                </ul>
+            </section>
+
+            <section class="case-study-section">
+                <h2>Architecture</h2>
+
+                {% if project.architecture_image %}
+                <img src="{{ url_for('static', filename=project.architecture_image) }}"
+                     alt="Architecture diagram for {{ project.title }}"
+                     class="architecture-image">
+                {% endif %}
+
+                <div class="architecture-description">
+                    {{ project.architecture_description }}
+                </div>
+            </section>
+
+            <section class="case-study-section">
+                <h2>My Contribution</h2>
+                <ul>
+                    {% for item in project.contributions %}
+                    <li>{{ item }}</li>
+                    {% endfor %}
+                </ul>
+            </section>
+
+            <section class="case-study-section">
+                <h2>Engineering Decisions</h2>
+                <ul>
+                    {% for item in project.engineering_decisions %}
+                    <li>{{ item }}</li>
+                    {% endfor %}
+                </ul>
+            </section>
+
+            <section class="case-study-section">
+                <h2>Data Quality, Reliability & Security</h2>
+                <ul>
+                    {% for item in project.quality_security %}
+                    <li>{{ item }}</li>
+                    {% endfor %}
+                </ul>
+            </section>
+
+            <section class="case-study-section">
+                <h2>Outcome & Current Status</h2>
+                <p>{{ project.outcome }}</p>
+            </section>
+
+            <a href="{{ url_for('projects') }}" class="text-link">
+                ← Back to Projects
+            </a>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

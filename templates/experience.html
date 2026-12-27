@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block title %}Professional Experience | Shradha Dubey{% endblock %}
+
+{% block description %}
+Professional experience in AWS data engineering, cloud migration,
+ETL development, and analytics.
+{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+    <div class="container">
+        <p class="eyebrow">CAREER HISTORY</p>
+        <h1>Professional Experience</h1>
+        <p>
+            Experience across data engineering, cloud platforms,
+            data processing, and analytics.
+        </p>
+    </div>
+</section>
+
+
+<section class="section">
+    <div class="container">
+
+        <div class="experience-timeline">
+
+            {% for job in profile.experience %}
+
+            <article class="experience-card">
+
+                <div class="experience-header">
+                    <div>
+                        <h2>{{ job.role }}</h2>
+                        <h3>{{ job.company }}</h3>
+                    </div>
+
+                    <span>{{ job.duration }}</span>
+                </div>
+
+                {% if job.location %}
+                <p class="experience-location">{{ job.location }}</p>
+                {% endif %}
+
+                <ul>
+                    {% for achievement in job.achievements %}
+                    <li>{{ achievement }}</li>
+                    {% endfor %}
+                </ul>
+
+                {% if job.technologies %}
+                <div class="tech-tags">
+                    {% for technology in job.technologies %}
+                    <span>{{ technology }}</span>
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+            </article>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

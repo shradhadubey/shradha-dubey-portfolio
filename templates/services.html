@@ -1,81 +1,182 @@
 {% extends "base.html" %}
+
+{% block title %}Data Engineering Solutions | Shradha Dubey{% endblock %}
+
+{% block description %}
+Data engineering services including ETL development, AWS data platforms,
+data quality, data management, cloud migration, and analytics.
+{% endblock %}
+
 {% block content %}
+
+<section class="page-hero">
+    <div class="container">
+        <p class="eyebrow">CONSULTING CAPABILITIES</p>
+        <h1>Data Engineering & Data Management Solutions</h1>
+        <p>
+            Practical engineering support to help organizations
+            build, improve, and maintain reliable data systems.
+        </p>
+    </div>
+</section>
+
 
 <section class="section">
     <div class="container">
 
-        <div class="container text-center mb-5">
-            <blockquote style="font-size:1.3rem; font-style:italic; color:#ef4444;">
-                “AI systems fail not because of models, but because of weak data foundations.”
-            </blockquote>
+        <div class="services-grid">
+
+            <article class="content-card">
+                <h3>01. ETL / ELT Pipeline Development</h3>
+                <p>
+                    Develop data ingestion and transformation pipelines
+                    that move information from source systems into
+                    reliable analytical destinations.
+                </p>
+                <ul>
+                    <li>API, database, file, and SFTP ingestion</li>
+                    <li>Batch processing and scheduled pipelines</li>
+                    <li>Data transformation using Python and SQL</li>
+                    <li>Schema validation and error handling</li>
+                    <li>Retry mechanisms and failure handling</li>
+                </ul>
+            </article>
+
+            <article class="content-card">
+                <h3>02. AWS Data Platforms</h3>
+                <p>
+                    Build cloud-based data storage and processing
+                    solutions using AWS services.
+                </p>
+                <ul>
+                    <li>Amazon S3 data lake implementation</li>
+                    <li>AWS Glue ETL development</li>
+                    <li>Lambda-based ingestion and automation</li>
+                    <li>Athena and Redshift integration</li>
+                    <li>Bronze, Silver, and Gold data layers</li>
+                </ul>
+            </article>
+
+            <article class="content-card">
+                <h3>03. Data Quality & Management</h3>
+                <p>
+                    Improve the accuracy, consistency, and usability
+                    of business data.
+                </p>
+                <ul>
+                    <li>Schema and format validation</li>
+                    <li>Duplicate detection and removal</li>
+                    <li>Missing-value handling</li>
+                    <li>Data standardization and cleansing</li>
+                    <li>Metadata and data catalog support</li>
+                </ul>
+            </article>
+
+            <article class="content-card">
+                <h3>04. Data Warehousing & Modeling</h3>
+                <p>
+                    Prepare structured datasets that support
+                    reporting, analytics, and business decisions.
+                </p>
+                <ul>
+                    <li>SQL transformations</li>
+                    <li>Dimensional data modeling</li>
+                    <li>Fact and dimension tables</li>
+                    <li>Reporting-ready data marts</li>
+                    <li>Query optimization</li>
+                </ul>
+            </article>
+
+            <article class="content-card">
+                <h3>05. Cloud Migration & Automation</h3>
+                <p>
+                    Support the transition from legacy data systems
+                    to maintainable cloud-based environments.
+                </p>
+                <ul>
+                    <li>Existing platform assessment</li>
+                    <li>AWS migration planning</li>
+                    <li>Infrastructure as Code using Terraform</li>
+                    <li>CI/CD pipeline implementation</li>
+                    <li>Environment and deployment automation</li>
+                </ul>
+            </article>
+
+            <article class="content-card">
+                <h3>06. Analytics & Reporting Data</h3>
+                <p>
+                    Integrate and prepare data for dashboards,
+                    management reporting, and business intelligence.
+                </p>
+                <ul>
+                    <li>Data integration across sources</li>
+                    <li>Reporting dataset development</li>
+                    <li>SQL-based analytical transformations</li>
+                    <li>KPI data preparation</li>
+                    <li>Power BI data support</li>
+                </ul>
+            </article>
+
         </div>
 
-        <h2 class="mb-5">Services We Offer</h2>
-            
-        <div class="container">
+    </div>
+</section>
 
-            <div class="glass-card">
-                <h4>Infrastructure Foundations</h4>
-                <p>
-                    End-to-end design of cloud-native data platforms
-                    using modern lakehouse architecture. Built for scale,
-                    governance, and production reliability.
-                </p>
-                <ul class="mt-4">
-                    <li>Data Lake & Lakehouse Setup</li>
-                    <li>ETL / ELT Pipeline Engineering</li>
-                    <li>Cloud Architecture (AWS / GCP)</li>
-                    <li>Data Modeling & Governance</li>
-                </ul>
-            </div>
 
-            <div class="glass-card">
-                <h4>Real-Time & AI Enablement</h4>
-                <p>
-                    High-throughput streaming systems powering
-                    personalization, ML training pipelines,
-                    and AI deployment workflows.
-                </p>
-                <ul class="mt-4">
-                    <li>Event Streaming Systems</li>
-                    <li>Feature Store Architecture</li>
-                    <li>ML Data Readiness Pipelines</li>
-                    <li>Low-Latency Personalization Systems</li>
-                </ul>
-            </div>
+<section class="section section-muted">
+    <div class="container">
 
-            <div class="glass-card">
-                <h4>Performance & Scale Optimization</h4>
-                <p>
-                    Reduce cloud costs while improving system
-                    performance, query efficiency,
-                    and pipeline stability.
-                </p>
-                <ul class="mt-4">
-                    <li>Cost Optimization Strategy</li>
-                    <li>Query & Storage Optimization</li>
-                    <li>Scaling Architecture Review</li>
-                    <li>System Reliability Hardening</li>
-                </ul>
-            </div>
-
-            <div class="glass-card">
-                <h4>Advisory & Architecture Leadership</h4>
-                <p>
-                    Strategic guidance for startups and enterprises
-                    building data-first products.
-                </p>
-                <ul class="mt-4">
-                    <li>Architecture Design Reviews</li>
-                    <li>Technical Due Diligence</li>
-                    <li>Startup Data Strategy</li>
-                    <li>Fractional Data Architect Support</li>
-                </ul>
-            </div>
-            <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6196986010028344" crossorigin="anonymous"></script>
-
+        <div class="section-heading">
+            <p class="eyebrow">HOW I WORK</p>
+            <h2>From problem to implementation</h2>
         </div>
 
+        <div class="process-grid">
+            <div class="process-step">
+                <span>01</span>
+                <h3>Discovery</h3>
+                <p>Understand the business problem and requirements.</p>
+            </div>
+
+            <div class="process-step">
+                <span>02</span>
+                <h3>Assessment</h3>
+                <p>Review existing data sources, infrastructure, and quality.</p>
+            </div>
+
+            <div class="process-step">
+                <span>03</span>
+                <h3>Solution Design</h3>
+                <p>Define the architecture, tools, and implementation approach.</p>
+            </div>
+
+            <div class="process-step">
+                <span>04</span>
+                <h3>Implementation</h3>
+                <p>Build, test, and validate the data solution.</p>
+            </div>
+
+            <div class="process-step">
+                <span>05</span>
+                <h3>Handover</h3>
+                <p>Provide documentation and operational guidance.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<section class="section">
+    <div class="container contact-banner">
+        <h2>Discuss a data engineering requirement</h2>
+        <p>
+            Share your data challenge, existing environment,
+            and expected outcome.
+        </p>
+        <a href="{{ url_for('contact') }}" class="btn-primary-custom">
+            Discuss a Project
+        </a>
     </div>
 </section>
 
